@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B132B;
+  --color-navy-light: #132044;
+  --color-cyan-hydro: #00A8E8;
+  --color-cyan-deep: #0082B8;
+  --color-mist: #F4F7FA;
+  --color-gold: #FFB703;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+    color: #0B132B;
+    background-color: #FFFFFF;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00A8E8;
+    outline-offset: 2px;
+  }
+}
+
+/* Shimmer diagonal light sweep for primary CTA buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%) skewX(-12deg);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-shimmer:hover::after,
+.btn-shimmer:focus-visible::after {
+  transform: translateX(110%) skewX(-12deg);
+}
+
+/* Subtle water-droplet ambient surface highlight */
+.water-mist-bg {
+  background-color: #F4F7FA;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(0, 168, 232, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(11, 19, 43, 0.05) 0%, transparent 45%);
+}
+
+/* Hero staggered fade-up entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-delay-1 { animation-delay: 0.05s; }
+.hero-delay-2 { animation-delay: 0.14s; }
+.hero-delay-3 { animation-delay: 0.24s; }
+.hero-delay-4 { animation-delay: 0.34s; }
+.hero-delay-5 { animation-delay: 0.42s; }
+
+/* Scroll-triggered reveal animations via IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Toast entrance */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .btn-shimmer::after {
+    display: none;
+  }
+
+  .toast-enter {
+    animation: none;
+  }
+}

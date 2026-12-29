@@ -1,0 +1,6 @@
+{
+  "name": "Apex Express Wash & Detail",
+  "description": "Premium express car wash and detailing offering showroom shine in under 3 minutes, eco-friendly pH-balanced soaps, Unlimited Wash Club memberships, and 20 free vacuum stalls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
